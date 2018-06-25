@@ -20,6 +20,7 @@ IntelliTrader is a fully featured, highly configurable trading bot for cryptocur
 * <img src="http://intellitrader.io/img/discord_icon.png" alt="logo" width="20" height="22"> [Discord Channel](https://discord.gg/rqfpn5a)
 * <img src="http://intellitrader.io/img/youtube_icon.png" alt="logo" width="20" height="22"> [Youtube Channel](https://www.youtube.com/channel/UC8Gvv0ArdF9a2CHUPTdqkjg)
 * <img src="http://intellitrader.io/img/medium_icon.png" alt="logo" width="20" height="22"> [Medium](https://medium.com/@intellitrader.io/)
+* <img src="http://intellitrader.io/img/tv_icon.png" alt="logo" width="20" height="22"> [TradingView Script](https://www.tradingview.com/script/axTtd4dz-Tradingview-Screener-Ratings/)
 
 Getting Started
 -------------
@@ -98,14 +99,14 @@ Read more about how signals work in the [signals](#signals) section.
 |Setting|Type|Default Value|Description|
 |-|:-:|:-:|-|
 |Enabled|Boolean|true|Enable / disable signals|
-|GlobalRatingSignals|Array|"TV-5mins","TV-15mins","TV-60mins"|Signals to calculate the Global Rating from|
+|GlobalRatingSignals|Array|"TV-5m","TV-15m","TV-1h"|Signals to calculate the Global Rating from|
 |Definitions|Array|[Signal Definitions](#signal-definitions)|Signal source definitions|
 
 ###### Signal Definitions
 
 |Setting|Type|Default Value|Description|
 |-|:-:|:-:|-|
-|Name|String|"TV-15mins"|Signal name|
+|Name|String|"TV-15m"|Signal name|
 |Receiver|String|"TradingViewCryptoSignalReceiver"|Signal receiver name|
 |Configuration|Object|[Signal Receiver Configuration](#signal-receiver-configuration)|Signal receiver configuration|
 
