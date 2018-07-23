@@ -269,6 +269,12 @@ Trading modifiers support any trading setting that begins with Buy, Sell plus DC
 |SwapEnabled|Boolean|true|Swap badly performing pairs for better performing ones|
 |SwapSignalRules|Array|[ "Swap" ]|Rules used to buy the replacement pair with|
 |SwapTimeout|Number|10800|How long to wait before making a swap (in seconds)|
+|ArbitrageEnabled|Boolean|false|Enable arbitrage for that pair|
+|ArbitrageMarkets|Array|[ "ETH" ]|Markets to use for the arbitrage. Available values: ETH, BNB, USDT. When omitted all markets will be used|
+|ArbitrageType|String|"Reverse"|Type of arbitrage to use. Available values: Direct, Reverse. When omitted both types will be used|
+|ArbitrageBuyMultiplier|Number|0.99|Percentage of the arbitrage pair to buy|
+|ArbitrageSellMultiplier|Number|0.99|Percentage of the arbitrage pair to sell|
+|ArgbitrageSignalRules|Array|[ "Arbitrage" ]|Rules used to arbitrage pairs|
 
 ###### Rule Conditions
 
@@ -291,8 +297,6 @@ Is is not necessary to specify a Signal if none of the conditions are signal-spe
 |MaxPriceChange|Number|Yes|The maximal rate of change of price withing specified period frame (percentage)|
 |MinSpread|Number|No|Minimum difference between current bid and ask price (percentage)|
 |MaxSpread|Number|No|Maximum difference between current bid and ask price (percentage)|
-|MinArbitrage|Number|No|Minimum triangular arbitrage value|
-|MaxArbitrage|Number|No|Maximum triangular arbitrage value|
 |MinVolume|Number|Yes|Minimum coin volume within the specified signal's period. Do not expect 24h volume in this category|
 |MaxVolume|Number|Yes|Maximum coin volume within the specified signal's period. Do not expect 24h volume in this category|
 |MinVolumeChange|Number|Yes|The minimal rate of change of volume withing specified period frame (percentage)|
@@ -313,6 +317,10 @@ Is is not necessary to specify a Signal if none of the conditions are signal-spe
 |MaxCost|Number|No|Maximum trading pair's total current cost|
 |MinDCALevel|Number|No|Minimum trading pair's DCA level|
 |MaxDCALevel|Number|No|Maximum trading pair's DCA level|
+|MinArbitrage|Number|No|Minimum triangular arbitrage value|
+|MaxArbitrage|Number|No|Maximum triangular arbitrage value|
+|ArbitrageMarket|String|No|Market to look for the arbitrage. Available values: ETH, BNB, USDT. When omitted all markets will be considered|
+|ArbitrageType|String|No|Type of arbitrage to look for. Available values: Direct, Reverse. When omitted both types will be considered|
 |Pairs|Array|No|List of pairs to directly apply the rule to|
 |NotPairs|Array|No|List of pairs to not apply the rule to|
 |SignalRules|Array|No|List of signal rules that were used to buy a pair|
@@ -439,6 +447,10 @@ Sell a pair at a specified negative margin to avoid it dipping even lower.
 Swap badly performing pairs for better performing ones.
 You would need at least one signal rule and one trading rule to enable this feature. The trading rule will enable swapping feature for the specific pairs (e.g. when the pair is old, has low margin, low rating, etc.) and the signal rule will determine the conditions for which pairs to buy instead of the swapped ones.
 
+#### Arbitrage
+
+*TODO: Add detailed explanation here*
+
 #### Backtesting
 
 Backtesting works by taking snapshots of signals and exchange tickers over a period of time (the longer the period the better) and then replaing them at high speed to the bot. Essentially what this means is that you could snapshot a week's worth of data and then replay it in 10 minutes, saving yourself a lot of time. Snapshots can be reused for as many times as you like and with any settings you wish.
@@ -452,7 +464,8 @@ Signal Rules are used to buy new pairs based on the specific conditions. This ca
 If enabled then Signal Trailing in IntelliTrader is the first stage of buying where it will trail a coin based on the settings you specify for the time duration's you specify. If a coin matches the trailing conditions it then checks the conditions of the coin and buys the coin if these are met. 
 If trailing isn't enabled it buys based only on the specific conditions set.
 
-Add "Action": "Swap" if you want the signal rule to only be used for pair swapping.
+Add "Action": "Swap" if you want the signal rule to only be used for pair swapping.  
+Add "Action": "Arbitrage" if you want the signal rule to only be used for arbitrage.
 
 #### Trading Rules
 
@@ -522,7 +535,7 @@ The log button will display the last 5 lines from the log file.
 |Price|Current pair's price (same for every signal)|
 |% Price Change|Percentage price change for each signal|
 |Spread|Difference between current bid and ask price|
-|Arbitrage|Triangular arbitrage value|
+|Arbitrage|Triangular arbitrage values for every available market|
 |Volume|Volume for each signal|
 |% Volume Change|Percentage volume change for each signal|
 |Volatility|Volatility for each signal|
